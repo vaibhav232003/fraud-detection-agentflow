@@ -1,0 +1,29 @@
+# ── AgentFlow runtime (installed from the cloned repo via setup.sh) ──────────
+# After cloning: cd agentflow && bash setup.sh
+# The following is what AgentFlow's pyproject.toml pulls in:
+torch>=2.0.0
+transformers>=4.40.0
+accelerate>=0.29.0
+vllm>=0.4.0; sys_platform == "linux"   # optional: only for local model serving
+
+# ── LLM engine clients (choose what matches your AGENTFLOW_LLM_ENGINE) ──────
+openai>=1.30.0
+dashscope>=1.17.0      # for llm_engine_name="dashscope"  (Qwen models)
+together>=1.2.0        # for llm_engine_name="together"
+google-generativeai>=0.5.0  # for llm_engine_name="gemini"
+
+# ── Web / search tools (used by AgentFlow's built-in tool registry) ──────────
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+wikipedia-api>=0.6.0
+google-api-python-client>=2.100.0  # for google_search tool
+
+# ── Application layer ────────────────────────────────────────────────────────
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+tenacity>=8.2.0        # retry decorator used by AgentFlow internals
+rich>=13.7.0           # pretty terminal output
+numpy>=1.26.0
